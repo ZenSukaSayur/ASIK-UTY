@@ -1,170 +1,107 @@
-<div align="center">
+# ASIK (Aspirasi Mahasiswa UTY)
 
-# 📢 ASIK — Aspirasi Mahasiswa UTY
+ASIK is a privacy-first student feedback and aspiration platform built for Universitas Teknologi Yogyakarta (UTY) and HIMATIKA. It enables students to submit constructive feedback safely while ensuring personally identifiable information (PII) remains strictly isolated inside PostgreSQL and acted-upon responses are published anonymously to the public feed.
 
-**Suara mahasiswa, ditindaklanjuti secara transparan dan aman.**  
-Platform penyampaian aspirasi, kritik membangun, dan saran resmi mahasiswa Universitas Teknologi Yogyakarta.
-
-<p>
-  <img src="https://img.shields.io/badge/Next.js-14.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 14.2" />
-  <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.7" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 3.4" />
-  <img src="https://img.shields.io/badge/Supabase-Postgres_%2B_RLS-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
-</p>
-
-</div>
+![Next.js](https://img.shields.io/badge/Next.js-14.2-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres_%26_RLS-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
 
 ---
 
-## 📖 Tentang ASIK
+## Key Features
 
-**ASIK (Aspirasi Mahasiswa)** adalah kanal umpan balik digital yang mengutamakan privasi mahasiswa untuk lingkungan **Universitas Teknologi Yogyakarta (UTY)** dan **HIMATIKA UTY**.
-
-Mahasiswa dapat menyampaikan masukan terkait akademik, fasilitas kampus, maupun kemahasiswaan tanpa perlu login. Identitas pengirim (Nama dan NPM) dilindungi di tingkat database melalui **PostgreSQL Row Level Security (RLS)** dan *Column-Level Privileges*—hanya dapat diakses oleh administrator terverifikasi untuk validasi mahasiswa aktif. Saat suatu aspirasi selesai ditangani, aspirasi beserta tanggapan resmi kampus dipublikasikan di **Feed Publik secara 100% anonim**.
-
----
-
-## ✨ Fitur Utama
-
-- 🔒 **100% Anonim di Publik & Terproteksi RLS** — Data pribadi (`nama`, `npm`) tidak pernah terekspos ke endpoint publik (`anon`), baik di API maupun antarmuka.
-- 📝 **Formulir Aspirasi dengan Anti-Spam** — Validasi input ketat (NPM 8–10 digit, batas panjang judul & uraian), *honeypot field*, serta jeda pengisian minimum 3 detik.
-- ⚡ **Status Real-time & Transparansi Alur** — Alur penanganan 4 tahap (*Pengiriman → Disposisi → Pembahasan → Publikasi*) serta halaman Feed Publik (`/aspirasi`) untuk melacak aspirasi yang telah ditindaklanjuti.
-- 📊 **Dashboard Moderasi Admin** — Ringkasan metrik status (`Menunggu`, `Diproses`, `Ditindaklanjuti`, `Ditolak`), filter cepat, dan **Side-Drawer Panel** untuk memperbarui status serta menulis tanggapan resmi.
-- 🏷️ **Manajemen Kategori & Laporan Ekspor** — Tambah/hapus kategori secara dinamis langsung dari database, ekspor rekapitulasi ke Excel (`.xlsx`), dan cetak laporan siap-PDF.
-- 📱 **Responsif & Aksesibel** — Antarmuka bersih dari layar ponsel hingga desktop (lengkap dengan navigasi bawah khusus admin di mobile), animasi halus berbasis GPU, serta fokus keyboard yang jelas.
+- **Anonymous Submission & Public Feed**: Students can submit aspirations without creating an account. Submitted entries include validation, spam protection (honeypot field and 3-second submission gate), and automatic anonymization on the public `/aspirasi` feed once resolved.
+- **Admin Moderation Dashboard**: Verified administrators can review submissions in a structured table, filter by status or category, and manage status transitions (`Baru`, `Diproses`, `Ditindaklanjuti`, `Ditolak`, `Disembunyikan`) with official institutional responses via a right-side moderation drawer.
+- **Supabase RLS Security**: Enforces PostgreSQL Row Level Security and column-level privileges (`database/schema.sql`). Unauthenticated callers (`anon`) can only insert new submissions and read non-PII columns of acted-upon entries, keeping student names and NPM numbers accessible exclusively to authenticated `admin_profiles` users.
+- **Responsive UI & Reporting**: Adapts seamlessly across desktop (fixed admin sidebar) and mobile (bottom navigation bar) viewports, includes GPU-accelerated transitions, dynamic category management (`public.kategori`), Excel (`.xlsx`) export, and clean print-ready PDF styling.
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-| Lapisan | Teknologi |
-|---|---|
-| **Framework** | [Next.js 14](https://nextjs.org/) (App Router) & React 18 |
-| **Bahasa** | [TypeScript 5.7](https://www.typescriptlang.org/) |
-| **Styling & Animasi** | [Tailwind CSS 3.4](https://tailwindcss.com/), [Framer Motion](https://www.framer.com/motion/), [Lucide Icons](https://lucide.dev/) |
-| **Backend & Auth** | [Supabase](https://supabase.com/) (PostgreSQL, Auth, Row Level Security) |
-| **Ekspor Data** | [SheetJS (`xlsx`)](https://sheetjs.com/) & CSS `@media print` |
+- **Framework**: Next.js 14 (App Router), React 18, TypeScript
+- **Styling**: Tailwind CSS 3.4, Lucide React
+- **Animations**: Framer Motion
+- **Backend & Auth**: Supabase (PostgreSQL, Row Level Security, Supabase Auth)
+- **Reporting**: SheetJS (`xlsx`) and CSS `@media print`
 
 ---
 
-## 🚀 Panduan Instalasi (Untuk Pengurus HIMATIKA)
+## Local Setup Instructions
 
-Ikuti langkah berikut untuk menjalankan proyek ini secara lokal atau menyiapkan environment produksi baru.
+Follow these steps to run the application locally or provision a new environment:
 
-### 1. Clone Repositori & Instal Dependensi
+1. **Clone the repository**
 
-```bash
-git clone https://github.com/ZenSukaSayur/ASIK-UTY.git
-cd ASIK-UTY
-npm install
-```
+   ```bash
+   git clone https://github.com/ZenSukaSayur/ASIK-UTY.git
+   cd ASIK-UTY
+   ```
 
-### 2. Siapkan Database & Auth di Supabase
+2. **Install dependencies**
 
-1. Buat proyek baru di [Supabase Dashboard](https://supabase.com/dashboard).
-2. Buka **SQL Editor**, salin seluruh isi file [`database/schema.sql`](./database/schema.sql), lalu jalankan (*Run*). Skrip ini akan membuat tabel `public.aspirasi`, `public.admin_profiles`, indeks, *trigger* `updated_at`, serta kebijakan RLS & hak akses kolom.
-3. Buat tabel `public.kategori` untuk kategori dinamis pada formulir & halaman admin:
+   ```bash
+   npm install
+   ```
 
-```sql
-create table if not exists public.kategori (
-  id uuid primary key default gen_random_uuid(),
-  nama text not null unique,
-  created_at timestamptz not null default now()
-);
+3. **Configure environment variables**
 
-alter table public.kategori enable row level security;
+   Copy `.env.example` to `.env.local` and supply your Supabase project credentials (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`):
 
-create policy "Public read kategori"
-on public.kategori for select to anon, authenticated
-using (true);
+   ```bash
+   cp .env.example .env.local
+   ```
 
-create policy "Admin manage kategori"
-on public.kategori for all to authenticated
-using (exists (
-  select 1 from public.admin_profiles ap where ap.id = (select auth.uid())
-))
-with check (exists (
-  select 1 from public.admin_profiles ap where ap.id = (select auth.uid())
-));
-```
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
 
-4. **Buat Akun Admin Pertama:**
-   - Tambahkan user admin melalui menu **Authentication → Users → Add user** di dashboard Supabase.
-   - Jalankan query dari [`database/seed.sql`](./database/seed.sql) dengan mengganti email sesuai akun yang baru dibuat:
+4. **Database setup**
 
-```sql
-INSERT INTO public.admin_profiles (id, email, nama)
-SELECT id, email, 'Admin HIMATIKA'
-FROM auth.users
-WHERE email = 'admin@example.com'
-ON CONFLICT (id) DO NOTHING;
-```
+   Open the **SQL Editor** in your Supabase dashboard and run the scripts inside the `database/` directory:
+   - Execute `database/schema.sql` to create the `public.aspirasi` and `public.admin_profiles` tables, triggers, column grants, and RLS policies.
+   - Create an admin user in **Authentication → Users**, then adapt and run `database/seed.sql` to register the user in `public.admin_profiles`.
+   - Ensure the `public.kategori` table (`id`, `nama`, `created_at`) is provisioned with read access for `anon`/`authenticated` and write access restricted to verified admins.
 
-### 3. Konfigurasi Environment Variables
+5. **Run the development server**
 
-Salin template `.env.example` menjadi `.env.local`:
+   ```bash
+   npm run dev
+   ```
 
-```bash
-cp .env.example .env.local
-```
-
-Buka `.env.local` dan isi kredensial dari **Project Settings → API** di dashboard Supabase Anda:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-> ⚠️ **Penting:** Jangan pernah membagikan atau meng-commit file `.env.local` maupun *Service Role Key* ke GitHub.
-
-### 4. Jalankan Server Development
-
-```bash
-npm run dev
-```
-
-Buka [http://localhost:3000](http://localhost:3000) di browser:
-- **Portal Mahasiswa & Form Aspirasi:** `/`
-- **Feed Aspirasi Publik:** `/aspirasi`
-- **Portal Login Admin (Akses Langsung):** `/admin/login`
+   The application will be available at `http://localhost:3000`:
+   - Public Form & Overview: `/`
+   - Public Feed: `/aspirasi`
+   - Admin Portal Login: `/admin/login`
 
 ---
 
-## 📁 Struktur Folder
+## Project Structure
 
 ```text
 ASIK-UTY/
 ├── database/
-│   ├── schema.sql              # Skema PostgreSQL, trigger, RLS, & hak akses kolom
-│   ├── seed.sql                # Template SQL untuk registrasi admin_profiles
-│   └── API.md                  # Dokumentasi kontrak PostgREST & model keamanan
-├── public/
-│   ├── images/                 # Aset logo resmi UTY & HIMATIKA
-│   └── design-reference/       # Blueprint referensi UI/UX (SVG & PNG)
+│   ├── API.md                  # PostgREST contract and security rules
+│   ├── schema.sql              # Tables, triggers, column grants, and RLS policies
+│   └── seed.sql                # Admin profile provisioning template
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx            # Beranda & Formulir Aspirasi Mahasiswa
-│   │   ├── aspirasi/page.tsx   # Feed Publik aspirasi yang ditindaklanjuti
-│   │   ├── layout.tsx          # Root layout aplikasi
-│   │   ├── globals.css         # Konfigurasi Tailwind, animasi, & aturan print PDF
-│   │   └── admin/
-│   │       ├── login/page.tsx      # Halaman autentikasi administrator
-│   │       ├── aspirasi/page.tsx   # Dashboard Overview & Side-Drawer moderasi
-│   │       ├── kelola/page.tsx     # Antrean kelola aspirasi aktif
-│   │       └── kategori/page.tsx   # Manajemen kategori & ekspor Excel/PDF
+│   │   ├── page.tsx            # Public submission form and feed preview
+│   │   ├── aspirasi/page.tsx   # Anonymized public feed of resolved items
+│   │   ├── globals.css         # Tailwind layers and print rules
+│   │   ├── layout.tsx          # Root HTML layout
+│   │   └── admin/              # Protected moderation dashboard routes
 │   ├── components/
-│   │   ├── LayoutShell.tsx     # Pemisah layout publik vs panel admin
-│   │   └── Navigation.tsx      # Navbar responsif & tautan logo resmi
+│   │   ├── LayoutShell.tsx     # Public vs. admin shell layout wrapper
+│   │   └── Navigation.tsx      # Public header navigation
 │   └── lib/
-│       └── supabase.ts         # Klien Supabase (admin session & anonymous public)
-├── .env.example                # Template variabel environment
-└── .gitignore                  # Pengecualian .env.local, node_modules, & .next
+│       └── supabase.ts         # Supabase client instances and shared types
+├── .env.example                # Environment variable placeholders
+└── .gitignore                  # Excludes .env.local, node_modules, and .next
 ```
 
 ---
 
-<div align="center">
-
-Built with ❤️ by **HIMATIKA UTY**
-
-</div>
+Maintained by **HIMATIKA — Universitas Teknologi Yogyakarta**
