@@ -32,14 +32,9 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 - **Styling**: Tailwind CSS, Lucide Icons, Framer Motion (Animasi)
 - **Database & Auth**: Supabase (PostgreSQL, RLS)
 - **Library Tambahan**: SheetJS (`xlsx`) untuk ekspor Excel.
-```
 
 ---
 
-### BAGIAN 2: Panduan Instalasi (Langkah 1-3)
-*(Lanjutkan paste di bawah Bagian 1)*
-
-```markdown
 ## 🚀 Panduan Instalasi Lokal
 
 ### Prasyarat
@@ -70,14 +65,7 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
    NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
    NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
    ```
-```
 
----
-
-### BAGIAN 3: Panduan Instalasi (Langkah 4-5) & Struktur Folder
-*(Lanjutkan paste di bawah Bagian 2)*
-
-```markdown
 4. **Setup Database Supabase**
    - Buka **SQL Editor** di dashboard Supabase Anda.
    - Jalankan query yang ada di dalam file `database/schema.sql`.
@@ -105,14 +93,7 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 ├── package.json
 └── tailwind.config.ts
 ```
-```
 
----
-
-### BAGIAN 4: Gambar Pratinjau & Footer
-*(Lanjutkan paste paling bawah)*
-
-```markdown
 ## 📸 Pratinjau Antarmuka
 
 | Halaman Utama (Form) | Dashboard Admin |
@@ -125,9 +106,7 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 
 ---
 *Dikembangkan untuk keperluan internal HIMATIKA Universitas Teknologi Yogyakarta.*
-```
 
----
 **Langkah Terakhir:**
 Setelah keempat bagian itu digabung (tanpa tulisan "BAGIAN 1" dll) dan disimpan, jalankan perintah ini di terminal:
 ```bash
