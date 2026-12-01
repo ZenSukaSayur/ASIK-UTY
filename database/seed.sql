@@ -1,0 +1,16 @@
+-- ASIK MVP admin provisioning template.
+--
+-- Create the first user through the Supabase Auth dashboard or an approved
+-- deployment process. Never commit passwords, service-role keys, or tokens.
+-- Then run the following as a privileged database session, replacing the
+-- email and display name with the already-created Auth user:
+--
+-- INSERT INTO public.admin_profiles (id, email, nama)
+-- SELECT id, email, 'Admin ASIK'
+-- FROM auth.users
+-- WHERE email = 'admin@example.com'
+-- ON CONFLICT (id) DO NOTHING;
+--
+-- RLS for public.aspirasi is owned by database/schema.sql and is intentionally
+-- not created, replaced, or dropped here. Its anon INSERT policy must remain:
+-- status = 'baru' AND tindak_lanjuti IS NULL.
