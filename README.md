@@ -96,21 +96,20 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 
 ## 📸 Pratinjau Antarmuka
 
-## 📸 Pratinjau Antarmuka
-
-### Tampilan Desktop
+### Halaman Publik (Mahasiswa)
 <div align="center">
-  <img src="docs/images/home-desktop.png" width="49%" />
-  <img src="docs/images/admin-dashboard.png" width="49%" />
+  <img src="docs/images/home-desktop.png" width="70%" />
+  <br/><br/>
+  <img src="docs/images/home-mobile.png" width="30%" />
 </div>
 
 <br/>
 
-### Feed Publik & Tampilan Mobile
+### Dashboard Admin (HIMATIKA)
 <div align="center">
-  <img src="docs/images/public-feed.png" width="70%" />
+  <img src="docs/images/admin-dashboard.png" width="70%" />
   <br/><br/>
-  <img src="docs/images/home-mobile.png" width="35%" />
+  <img src="docs/images/admin-mobile.png" width="30%" />
 </div>
 
 ---
