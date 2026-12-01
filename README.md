@@ -96,25 +96,21 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 
 ## 📸 Pratinjau Antarmuka
 
+## 📸 Pratinjau Antarmuka
+
+### Tampilan Desktop
 <div align="center">
-  <table>
-    <tr>
-      <td align="center"><b>Halaman Utama (Form)</b></td>
-      <td align="center"><b>Dashboard Admin</b></td>
-    </tr>
-    <tr>
-      <td><img src="docs/images/home-desktop.png" width="450" /></td>
-      <td><img src="docs/images/admin-dashboard.png" width="450" /></td>
-    </tr>
-    <tr>
-      <td align="center"><b>Feed Publik</b></td>
-      <td align="center"><b>Tampilan Mobile</b></td>
-    </tr>
-    <tr>
-      <td><img src="docs/images/public-feed.png" width="450" /></td>
-      <td><img src="docs/images/home-mobile.png" width="200" /></td>
-    </tr>
-  </table>
+  <img src="docs/images/home-desktop.png" width="49%" />
+  <img src="docs/images/admin-dashboard.png" width="49%" />
+</div>
+
+<br/>
+
+### Feed Publik & Tampilan Mobile
+<div align="center">
+  <img src="docs/images/public-feed.png" width="70%" />
+  <br/><br/>
+  <img src="docs/images/home-mobile.png" width="35%" />
 </div>
 
 ---
