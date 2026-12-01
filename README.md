@@ -1,4 +1,3 @@
-```markdown
 # ASIK (Aspirasi Mahasiswa UTY)
 
 Platform penyampaian aspirasi mahasiswa berbasis privasi untuk Universitas Teknologi Yogyakarta (UTY) dan HIMATIKA. ASIK memungkinkan mahasiswa memberikan umpan balik, saran, dan kritik secara anonim, sementara identitas asli (PII) dilindungi secara ketat dan hanya dapat diakses oleh admin untuk keperluan verifikasi.
