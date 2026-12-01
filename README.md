@@ -106,11 +106,3 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 
 ---
 *Dikembangkan untuk keperluan internal HIMATIKA Universitas Teknologi Yogyakarta.*
-
-**Langkah Terakhir:**
-Setelah keempat bagian itu digabung (tanpa tulisan "BAGIAN 1" dll) dan disimpan, jalankan perintah ini di terminal:
-```bash
-git add README.md
-git commit -m "docs: fix readme formatting"
-git push origin main
-```
