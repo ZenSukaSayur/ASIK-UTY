@@ -96,13 +96,26 @@ Aplikasi ini menerapkan **Row Level Security (RLS)** di tingkat database. Aspira
 
 ## 📸 Pratinjau Antarmuka
 
-| Halaman Utama (Form) | Dashboard Admin |
-| :---: | :---: |
-| ![Home](docs/images/home-desktop.png) | ![Admin](docs/images/admin-dashboard.png) |
-
-| Feed Publik | Tampilan Mobile |
-| :---: | :---: |
-| ![Feed](docs/images/public-feed.png) | ![Mobile](docs/images/home-mobile.png) |
+<div align="center">
+  <table>
+    <tr>
+      <td align="center"><b>Halaman Utama (Form)</b></td>
+      <td align="center"><b>Dashboard Admin</b></td>
+    </tr>
+    <tr>
+      <td><img src="docs/images/home-desktop.png" width="450" /></td>
+      <td><img src="docs/images/admin-dashboard.png" width="450" /></td>
+    </tr>
+    <tr>
+      <td align="center"><b>Feed Publik</b></td>
+      <td align="center"><b>Tampilan Mobile</b></td>
+    </tr>
+    <tr>
+      <td><img src="docs/images/public-feed.png" width="450" /></td>
+      <td><img src="docs/images/home-mobile.png" width="200" /></td>
+    </tr>
+  </table>
+</div>
 
 ---
 *Dikembangkan untuk keperluan internal HIMATIKA Universitas Teknologi Yogyakarta.*
